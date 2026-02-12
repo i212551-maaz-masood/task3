@@ -1,0 +1,17 @@
+name: Test Docker Hub Connection
+
+on: 
+  workflow_dispatch: # This allows you to run it manually with a button click
+
+jobs:
+  test-login:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Login to Docker Hub
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKER_USERNAME }}
+          password: ${{ secrets.DOCKER_PAT }}
+      
+      - name: Success Message
+        run: echo "Connection to Docker Hub was successful!"
